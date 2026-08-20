@@ -7,7 +7,7 @@ import { artists, instruments, songs } from "@/data/music";
 export default function MusicPage() {
   return (
     <>
-      <main>
+      <main className="angon-editorial-page">
 
         <section className="angon-container py-16 md:py-24">
           <Breadcrumb items={[{ label: "সংগীত" }]} />

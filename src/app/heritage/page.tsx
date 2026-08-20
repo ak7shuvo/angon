@@ -4,7 +4,7 @@ import { heritage } from "@/data/editorial";
 
 export default function HeritagePage() {
   return (
-    <main>
+    <main className="angon-editorial-page">
 
       <section className="angon-container py-16 md:py-24">
 

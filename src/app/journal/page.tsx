@@ -4,7 +4,7 @@ import { articles } from "@/data/editorial";
 
 export default function JournalPage() {
   return (
-    <main>
+    <main className="angon-editorial-page">
 
       <section className="angon-container py-16 md:py-24">
         <Breadcrumb items={[{ label: "আঙনের লেখা" }]} />

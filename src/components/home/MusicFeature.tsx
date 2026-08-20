@@ -23,7 +23,7 @@ const songs = [
 
 export default function MusicFeature() {
   return (
-    <section className="border-y border-[var(--line)] bg-[var(--paper-dark)]">
+    <section className="angon-feature angon-home-section border-y border-[var(--line)] bg-[var(--paper-dark)]">
       <div className="angon-container py-24 md:py-36">
 
         <SectionHeading

@@ -17,7 +17,7 @@ export default function Home() {
         <Hero />
 
         {/* Explore */}
-        <section id="explore">
+        <section id="explore" className="angon-home-section">
           <div className="angon-container py-24 md:py-36">
 
             <SectionHeading

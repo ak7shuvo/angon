@@ -19,7 +19,7 @@ export default async function HeritageDetail({
   if (!item) notFound();
 
   return (
-    <main>
+    <main className="angon-detail">
 
       <section className="angon-container py-16 md:py-24">
 

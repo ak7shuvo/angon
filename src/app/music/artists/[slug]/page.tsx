@@ -26,7 +26,7 @@ export default async function ArtistPage({
   );
 
   return (
-    <main>
+    <main className="angon-detail">
 
       <section className="angon-container py-16 md:py-24">
 

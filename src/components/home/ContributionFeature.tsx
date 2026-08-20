@@ -1,7 +1,7 @@
 export default function ContributionFeature() {
   return (
     <section>
-      <div className="angon-container py-24 md:py-40">
+      <div className="angon-feature angon-home-section angon-container py-24 md:py-40">
 
         <div className="border-y border-[var(--line)] py-16 md:py-24">
 

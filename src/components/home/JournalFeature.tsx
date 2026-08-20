@@ -20,7 +20,7 @@ const entries = [
 
 export default function JournalFeature() {
   return (
-    <section className="bg-[var(--earth-dark)] text-[var(--paper)]">
+    <section className="angon-feature angon-home-section bg-[var(--earth-dark)] text-[var(--paper)]">
       <div className="angon-container py-24 md:py-36">
 
         <SectionHeading

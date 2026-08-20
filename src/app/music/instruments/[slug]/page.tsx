@@ -30,7 +30,7 @@ export default async function InstrumentPage({
   );
 
   return (
-    <main>
+    <main className="angon-detail">
 
       <section className="angon-container py-16 md:py-24">
 

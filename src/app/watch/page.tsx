@@ -4,7 +4,7 @@ import { videos } from "@/data/watch";
 
 export default function WatchPage() {
   return (
-    <main>
+    <main className="angon-editorial-page">
 
       <section className="angon-container py-16 md:py-24">
 

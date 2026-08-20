@@ -4,7 +4,7 @@ import { instruments } from "@/data/music";
 
 export default function InstrumentsPage() {
   return (
-    <main className="angon-container py-16 md:py-24">
+    <main className="angon-editorial-page" className="angon-container py-16 md:py-24">
 
       <Breadcrumb
         items={[

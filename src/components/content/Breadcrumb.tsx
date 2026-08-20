@@ -1,38 +1,34 @@
+import Link from "next/link";
+
 type BreadcrumbItem = {
   label: string;
   href?: string;
 };
 
-export default function Breadcrumb({
-  items,
-}: {
+type BreadcrumbProps = {
   items: BreadcrumbItem[];
-}) {
+};
+
+export default function Breadcrumb({ items }: BreadcrumbProps) {
   return (
     <nav
       aria-label="Breadcrumb"
-      className="angon-typewriter flex flex-wrap items-center gap-2 text-[8px] uppercase tracking-[0.14em] text-[var(--ink-faded)]"
+      className="angon-breadcrumb"
     >
-      <a
-        href="/"
-        className="transition-colors hover:text-[var(--earth)]"
-      >
-        Angon
-      </a>
+      <Link href="/">অঙ্গন</Link>
 
       {items.map((item, index) => (
         <span key={`${item.label}-${index}`} className="flex items-center gap-2">
-          <span className="opacity-40">/</span>
+          <span aria-hidden="true" className="text-[var(--earth)]">
+            /
+          </span>
 
           {item.href ? (
-            <a
-              href={item.href}
-              className="transition-colors hover:text-[var(--earth)]"
-            >
-              {item.label}
-            </a>
+            <Link href={item.href}>{item.label}</Link>
           ) : (
-            <span>{item.label}</span>
+            <span className="angon-breadcrumb-current">
+              {item.label}
+            </span>
           )}
         </span>
       ))}

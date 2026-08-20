@@ -28,7 +28,7 @@ export default async function VideoDetail({
   );
 
   return (
-    <main>
+    <main className="angon-detail">
 
       <section className="angon-container py-16 md:py-24">
 

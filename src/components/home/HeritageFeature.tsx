@@ -1,6 +1,6 @@
 export default function HeritageFeature() {
   return (
-    <section className="relative overflow-hidden">
+    <section className="angon-feature angon-home-section relative overflow-hidden">
       <div className="angon-container py-24 md:py-40">
 
         <div className="grid gap-14 md:grid-cols-[0.75fr_1.25fr] md:items-center">

@@ -21,7 +21,7 @@ const stories = [
 export default function StoriesFeature() {
   return (
     <section>
-      <div className="angon-container py-24 md:py-36">
+      <div className="angon-feature angon-home-section angon-container py-24 md:py-36">
 
         <SectionHeading
           eyebrow="Writing & memory"

@@ -14,7 +14,7 @@ export default function SectionHeading({
   linkLabel = "সব দেখুন",
 }: SectionHeadingProps) {
   return (
-    <div className="mb-12 flex flex-col gap-7 md:mb-16 md:flex-row md:items-end md:justify-between">
+    <div className="angon-home-heading mb-12 flex flex-col gap-7 md:mb-16 md:flex-row md:items-end md:justify-between">
       <div className="max-w-3xl">
         <p className="angon-typewriter mb-4 text-[9px] uppercase tracking-[0.2em] text-[var(--earth)]">
           {eyebrow}

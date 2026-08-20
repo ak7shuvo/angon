@@ -36,7 +36,7 @@ const contributionTypes = [
 
 export default function ContributionPage() {
   return (
-    <main>
+    <main className="angon-editorial-page">
 
       {/* INTRO */}
       <section className="angon-container py-16 md:py-24">

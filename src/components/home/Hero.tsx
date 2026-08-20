@@ -1,6 +1,6 @@
 export default function Hero() {
   return (
-    <section className="relative min-h-[calc(100vh-1px)] overflow-hidden border-b border-[var(--line)]">
+    <section className="angon-hero relative min-h-[calc(100vh-1px)] overflow-hidden border-b border-[var(--line)]">
 
       {/* Background atmosphere */}
       <div className="absolute inset-0">
@@ -8,7 +8,7 @@ export default function Hero() {
         <div className="absolute -right-32 bottom-10 h-[500px] w-[500px] rounded-full bg-[var(--dust)] opacity-30 blur-3xl" />
       </div>
 
-      <div className="angon-container relative flex min-h-[calc(100vh-1px)] flex-col justify-between py-8 md:py-10">
+      <div className="angon-container angon-hero-inner relative flex min-h-[calc(100vh-1px)] flex-col justify-between py-8 md:py-10">
 
         {/* Top editorial label */}
         <div className="flex items-center justify-between border-b border-[var(--line)] pb-4 angon-fade">

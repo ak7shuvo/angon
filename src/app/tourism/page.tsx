@@ -4,7 +4,7 @@ import { places } from "@/data/editorial";
 
 export default function TourismPage() {
   return (
-    <main>
+    <main className="angon-editorial-page">
 
       <section className="angon-container py-16 md:py-24">
 

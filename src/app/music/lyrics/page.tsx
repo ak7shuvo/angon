@@ -4,7 +4,7 @@ import { songs } from "@/data/music";
 
 export default function LyricsPage() {
   return (
-    <main className="angon-container py-16 md:py-24">
+    <main className="angon-editorial-page" className="angon-container py-16 md:py-24">
 
       <Breadcrumb
         items={[

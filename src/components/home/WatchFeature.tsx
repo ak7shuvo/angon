@@ -6,7 +6,7 @@ export default function WatchFeature() {
   const featured = featuredVideos.slice(0, 2);
 
   return (
-    <section className="border-t border-[var(--line)] bg-[var(--paper-dark)]">
+    <section className="angon-feature angon-home-section border-t border-[var(--line)] bg-[var(--paper-dark)]">
 
       <div className="angon-container py-24 md:py-36">
 

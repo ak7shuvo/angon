@@ -6,7 +6,7 @@ import { lessons } from "@/data/lessons";
 
 export default function LearnPage() {
   return (
-    <main>
+    <main className="angon-editorial-page">
 
       <section className="angon-container py-16 md:py-24">
 
