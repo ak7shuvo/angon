@@ -21,7 +21,7 @@ const footerGroups = [
     title: "Angon",
     links: [
       ["আমাদের কথা", "/about"],
-      ["অবদান রাখুন", "/contribute"],
+      ["অবদান রাখুন", "/contribution"],
       ["যোগাযোগ", "/contact"],
     ],
   },
@@ -31,7 +31,7 @@ export default function Footer() {
   return (
     <footer className="border-t border-[var(--line)] bg-[var(--paper-dark)]">
 
-      <div className="angon-container py-16 md:py-24">
+      <div className="angon-container py-20 md:py-28">
 
         <div className="grid gap-16 md:grid-cols-[1.5fr_1fr] lg:grid-cols-[1.5fr_repeat(3,1fr)]">
 
@@ -83,7 +83,7 @@ export default function Footer() {
 
         </div>
 
-        <div className="my-14 angon-rule md:my-20" />
+        <div className="my-16 angon-rule md:my-24" />
 
         <div className="flex flex-col gap-5 text-[var(--ink-faded)] md:flex-row md:items-center md:justify-between">
 

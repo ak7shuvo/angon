@@ -11,6 +11,7 @@ const navItems = [
   { label: "ভ্রমণ", href: "/tourism" },
   { label: "ঐতিহ্য", href: "/heritage" },
   { label: "জার্নাল", href: "/journal" },
+  { label: "অবদান", href: "/contribution" },
 ];
 
 export default function Header() {
@@ -50,21 +51,21 @@ export default function Header() {
 
   return (
     <>
-      <header className="relative z-50 border-b border-[var(--line)] bg-[var(--paper)]/95 backdrop-blur-md">
+      <header className="sticky top-0 relative z-50 border-b border-[var(--line)] bg-[var(--paper)]/92 backdrop-blur-xl">
         <div className="angon-container">
-          <div className="flex h-[76px] items-center justify-between">
+          <div className="flex h-[72px] items-center justify-between md:h-[80px]">
 
             {/* Brand */}
             <a
               href="/"
               aria-label="অঙ্গন — Home"
-              className="group flex items-center gap-4"
+              className="group flex items-center gap-3.5 md:gap-4"
             >
-              <span className="angon-bangla text-[2rem] leading-none tracking-[-0.06em] text-[var(--ink)] transition-colors duration-300 group-hover:text-[var(--earth)] md:text-[2.25rem]">
+              <span className="angon-bangla text-[1.85rem] leading-none tracking-[-0.055em] text-[var(--ink)] transition-colors duration-300 group-hover:text-[var(--earth)] md:text-[2.2rem]">
                 অঙ্গন
               </span>
 
-              <span className="hidden h-5 w-px bg-[var(--line)] sm:block" />
+              <span className="hidden h-6 w-px bg-[var(--line)] sm:block" />
 
               <span className="angon-typewriter hidden text-[9px] uppercase leading-tight tracking-[0.18em] text-[var(--ink-faded)] sm:block">
                 Digital
@@ -78,12 +79,12 @@ export default function Header() {
               aria-label="Primary navigation"
               className="hidden items-center lg:flex"
             >
-              <div className="mr-8 flex items-center gap-6">
+              <div className="mr-7 flex items-center gap-5 xl:gap-6">
                 {navItems.map((item) => (
                   <a
                     key={item.href}
                     href={item.href}
-                    className="group relative py-7 text-[14px] text-[var(--ink-soft)] transition-colors duration-300 hover:text-[var(--earth)]"
+                    className="group relative py-7 text-[13px] font-medium text-[var(--ink-soft)] transition-colors duration-300 hover:text-[var(--earth)]"
                   >
                     {item.label}
 
