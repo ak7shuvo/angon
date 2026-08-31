@@ -1,0 +1,26 @@
+# dependencies
+node_modules/
+
+# builds
+.next/
+out/
+dist/
+build/
+
+# environment
+.env
+.env.*
+!.env.example
+
+# caches and generated files
+*.tsbuildinfo
+.turbo/
+.vercel/
+
+# logs
+*.log
+npm-debug.log*
+
+# os
+.DS_Store
+Thumbs.db

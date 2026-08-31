@@ -1,0 +1,984 @@
+@import "tailwindcss";
+
+/* ============================================================
+   ANGON — VISUAL SYSTEM
+   Printed paper · red earth · archival editorial
+
+   1. Tokens
+   2. Reset & base
+   3. Typography roles
+   4. Layout primitives
+   5. Page shell
+   6. Components
+   7. Editorial content
+   8. Motion
+   9. Responsive scale
+   ============================================================ */
+
+
+/* ------------------------------------------------------------
+   1. TOKENS
+   ------------------------------------------------------------ */
+
+:root {
+  /* Paper */
+  --paper: #efe6d5;
+  --paper-light: #f7f0e3;
+  --paper-dark: #e4d7bf;
+  --paper-deep: #cbb99b;
+
+  /* Ink */
+  --ink: #241b15;
+  --ink-soft: #453a2e;
+  --ink-faded: #6b5c4c;
+  --ink-muted: #7d6c5a;
+
+  /* Red earth */
+  --earth: #8f3a2a;
+  --earth-dark: #63251b;
+  --earth-light: #b9664d;
+
+  /* Accents */
+  --clay: #a75539;
+  --dust: #c9ae86;
+  --leaf: #55603f;
+
+  /* Lines */
+  --line: rgba(36, 27, 21, 0.16);
+  --line-strong: rgba(36, 27, 21, 0.32);
+
+  /* Status */
+  --ok: #4a5c3b;
+  --warn: #855428;
+  --danger: #8d3a30;
+
+  /* Fonts are injected by next/font on <html> (see src/lib/fonts.ts):
+     --font-bangla, --font-bangla-sans, --font-serif, --font-typewriter */
+
+  /* Layout */
+  --container: 1280px;
+  --gutter: 2.5rem;
+  --header-h: 68px;
+
+  /* Vertical rhythm — one scale for the whole product */
+  --section-y: clamp(3.5rem, 7vw, 6.5rem);
+  --section-y-lg: clamp(4.5rem, 9vw, 8.5rem);
+  --block-y: clamp(2rem, 4vw, 3.5rem);
+
+  /* Type scale */
+  --text-display: clamp(3.25rem, 11vw, 8.5rem);
+  --text-h1: clamp(2.5rem, 6vw, 5rem);
+  --text-h2: clamp(1.75rem, 3.4vw, 3rem);
+  --text-h3: clamp(1.35rem, 2vw, 1.75rem);
+  --text-lead: clamp(1.25rem, 2.1vw, 1.75rem);
+  --text-body-lg: 1.0625rem;
+  --text-body: 0.9375rem;
+  --text-small: 0.875rem;
+  --text-label: 0.6875rem;
+
+  /* Motion */
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --dur: 320ms;
+  --dur-slow: 620ms;
+}
+
+
+/* ------------------------------------------------------------
+   2. RESET & BASE
+   ------------------------------------------------------------ */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background: var(--paper);
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-top: calc(var(--header-h) + 1rem);
+}
+
+body {
+  margin: 0;
+  min-height: 100svh;
+  overflow-x: hidden;
+
+  background:
+    radial-gradient(ellipse at 8% 12%, rgba(143, 58, 42, 0.06), transparent 30%),
+    radial-gradient(ellipse at 92% 78%, rgba(85, 96, 63, 0.04), transparent 32%),
+    linear-gradient(180deg, var(--paper-light) 0%, var(--paper) 45%, #eaddc7 100%);
+  background-attachment: fixed;
+
+  color: var(--ink);
+  font-family: var(--font-bangla), Georgia, serif;
+  font-size: var(--text-body);
+  line-height: 1.8;
+
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+img,
+svg,
+video,
+iframe {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  margin: 0;
+  font-weight: 500;
+  text-wrap: balance;
+}
+
+p {
+  margin: 0;
+  text-wrap: pretty;
+}
+
+::selection {
+  background: var(--earth);
+  color: var(--paper-light);
+}
+
+/* Visible, consistent keyboard focus everywhere */
+:focus-visible {
+  outline: 2px solid var(--earth);
+  outline-offset: 3px;
+  border-radius: 1px;
+}
+
+.angon-skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -100%;
+  z-index: 200;
+  padding: 0.75rem 1.25rem;
+  background: var(--ink);
+  color: var(--paper-light);
+  font-family: var(--font-typewriter), monospace;
+  font-size: var(--text-label);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  transition: top var(--dur) var(--ease);
+}
+
+.angon-skip-link:focus {
+  top: 1rem;
+}
+
+/* Paper grain */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.04;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E");
+}
+
+
+/* ------------------------------------------------------------
+   3. TYPOGRAPHY ROLES
+   ------------------------------------------------------------ */
+
+.angon-bangla {
+  font-family: var(--font-bangla), Georgia, serif;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.4;
+}
+
+.angon-serif {
+  font-family: var(--font-serif), Georgia, serif;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.angon-sans {
+  font-family: var(--font-bangla-sans), system-ui, sans-serif;
+}
+
+/* Archival label. Tracked and small, but never below 11px. */
+.angon-typewriter {
+  font-family: var(--font-typewriter), monospace;
+  font-size: var(--text-label);
+  letter-spacing: 0.12em;
+  line-height: 1.6;
+}
+
+.angon-display {
+  font-family: var(--font-bangla), Georgia, serif;
+  font-size: var(--text-display);
+  font-weight: 500;
+  line-height: 0.86;
+  letter-spacing: -0.045em;
+}
+
+.angon-h1 {
+  font-family: var(--font-bangla), Georgia, serif;
+  font-size: var(--text-h1);
+  font-weight: 500;
+  line-height: 1.14;
+  letter-spacing: -0.035em;
+}
+
+.angon-h2 {
+  font-family: var(--font-bangla), Georgia, serif;
+  font-size: var(--text-h2);
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: -0.025em;
+}
+
+.angon-h3 {
+  font-family: var(--font-bangla), Georgia, serif;
+  font-size: var(--text-h3);
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: -0.02em;
+}
+
+.angon-lead {
+  font-family: var(--font-serif), Georgia, serif;
+  font-size: var(--text-lead);
+  line-height: 1.6;
+  color: var(--ink-soft);
+  max-width: 42ch;
+}
+
+.angon-body {
+  font-size: var(--text-body-lg);
+  line-height: 1.85;
+  color: var(--ink-faded);
+  max-width: 68ch;
+}
+
+
+/* ------------------------------------------------------------
+   4. LAYOUT PRIMITIVES
+   ------------------------------------------------------------ */
+
+.angon-container {
+  width: min(var(--container), calc(100% - (var(--gutter) * 2)));
+  margin-inline: auto;
+}
+
+.angon-narrow {
+  width: min(760px, 100%);
+}
+
+.angon-section {
+  padding-block: var(--section-y);
+}
+
+.angon-section-lg {
+  padding-block: var(--section-y-lg);
+}
+
+/* Alternating archival band */
+.angon-band {
+  border-block: 1px solid var(--line);
+  background: var(--paper-dark);
+}
+
+.angon-rule {
+  width: 100%;
+  height: 1px;
+  background: var(--line);
+  border: 0;
+}
+
+/* Ruled grid — cells share hairlines like a printed table */
+.angon-grid {
+  display: grid;
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+}
+
+.angon-grid > * {
+  background: var(--paper);
+}
+
+.angon-grid-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.angon-grid-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.angon-grid-4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+/* Separated cards */
+.angon-grid-loose {
+  display: grid;
+  gap: 1rem;
+}
+
+
+/* ------------------------------------------------------------
+   5. PAGE SHELL
+   ------------------------------------------------------------ */
+
+.angon-page,
+.angon-editorial-page,
+.angon-detail {
+  min-height: 60vh;
+}
+
+.angon-page-head {
+  padding-block: clamp(2.5rem, 5vw, 4.5rem) var(--block-y);
+}
+
+.angon-page-head > * + * {
+  margin-top: 1.25rem;
+}
+
+.angon-page-title {
+  font-family: var(--font-bangla), Georgia, serif;
+  font-size: var(--text-h1);
+  font-weight: 500;
+  line-height: 1.12;
+  letter-spacing: -0.04em;
+  max-width: 18ch;
+}
+
+.angon-page-lead {
+  font-family: var(--font-serif), Georgia, serif;
+  font-size: var(--text-lead);
+  line-height: 1.6;
+  color: var(--ink-soft);
+  max-width: 46ch;
+}
+
+/* Archival label — used where it encodes real information */
+.angon-archive-label {
+  display: inline-block;
+  font-family: var(--font-typewriter), monospace;
+  font-size: var(--text-label);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--earth);
+}
+
+.angon-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+  margin-top: 1.5rem;
+  font-family: var(--font-typewriter), monospace;
+  font-size: var(--text-label);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.angon-meta > span {
+  display: inline-flex;
+  align-items: center;
+}
+
+.angon-meta > span + span::before {
+  content: "";
+  width: 3px;
+  height: 3px;
+  margin-right: 1.25rem;
+  border-radius: 50%;
+  background: var(--line-strong);
+}
+
+
+/* ------------------------------------------------------------
+   6. COMPONENTS
+   ------------------------------------------------------------ */
+
+/* --- Buttons --- */
+
+.angon-button,
+.angon-button-outline,
+.angon-button-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+
+  min-height: 48px;
+  padding: 0.75rem 1.5rem;
+
+  font-family: var(--font-typewriter), monospace;
+  font-size: var(--text-label);
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  text-align: center;
+
+  border: 1px solid transparent;
+  cursor: pointer;
+
+  transition:
+    background-color var(--dur) var(--ease),
+    border-color var(--dur) var(--ease),
+    color var(--dur) var(--ease),
+    transform var(--dur) var(--ease);
+}
+
+.angon-button {
+  border-color: var(--earth);
+  background: var(--earth);
+  color: var(--paper-light);
+}
+
+.angon-button:hover:not(:disabled) {
+  background: var(--earth-dark);
+  border-color: var(--earth-dark);
+}
+
+.angon-button-outline {
+  border-color: var(--line-strong);
+  background: transparent;
+  color: var(--ink);
+}
+
+.angon-button-outline:hover:not(:disabled) {
+  border-color: var(--earth);
+  color: var(--earth);
+}
+
+.angon-button-ghost {
+  border-color: transparent;
+  background: transparent;
+  color: var(--ink-soft);
+  padding-inline: 0.75rem;
+}
+
+.angon-button-ghost:hover:not(:disabled) {
+  color: var(--earth);
+}
+
+.angon-button:active:not(:disabled),
+.angon-button-outline:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.angon-button:disabled,
+.angon-button-outline:disabled,
+.angon-button-ghost:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.angon-button-block {
+  width: 100%;
+}
+
+/* --- Form fields --- */
+
+.angon-label {
+  display: block;
+  font-family: var(--font-typewriter), monospace;
+  font-size: var(--text-label);
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.angon-input {
+  display: block;
+  width: 100%;
+  min-height: 50px;
+  padding: 0.75rem 0.95rem;
+
+  border: 1px solid var(--line-strong);
+  background: var(--paper-light);
+  color: var(--ink);
+  font-size: var(--text-body-lg);
+  line-height: 1.6;
+
+  transition:
+    border-color var(--dur) var(--ease),
+    background-color var(--dur) var(--ease);
+}
+
+.angon-input::placeholder {
+  color: var(--ink-muted);
+  opacity: 1;
+}
+
+.angon-input:focus {
+  outline: 2px solid var(--earth);
+  outline-offset: 1px;
+  border-color: var(--earth);
+}
+
+.angon-input[aria-invalid="true"] {
+  border-color: var(--danger);
+}
+
+.angon-input:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.angon-field-error {
+  margin-top: 0.5rem;
+  font-size: var(--text-small);
+  line-height: 1.6;
+  color: var(--danger);
+}
+
+.angon-field-hint {
+  margin-top: 0.5rem;
+  font-size: var(--text-small);
+  line-height: 1.6;
+  color: var(--ink-muted);
+}
+
+.angon-notice {
+  padding: 0.95rem 1.15rem;
+  border-left: 2px solid var(--line-strong);
+  background: rgba(36, 27, 21, 0.035);
+  font-size: var(--text-small);
+  line-height: 1.7;
+  color: var(--ink-soft);
+}
+
+.angon-notice-error {
+  border-left-color: var(--danger);
+  background: rgba(141, 58, 48, 0.07);
+  color: var(--danger);
+}
+
+.angon-notice-success {
+  border-left-color: var(--ok);
+  background: rgba(74, 92, 59, 0.09);
+  color: var(--ok);
+}
+
+/* --- Card --- */
+
+.angon-card {
+  position: relative;
+  display: block;
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+  border: 1px solid var(--line);
+  background: var(--paper);
+  transition:
+    border-color var(--dur) var(--ease),
+    background-color var(--dur) var(--ease);
+}
+
+.angon-card:hover {
+  border-color: var(--earth);
+  background: var(--paper-light);
+}
+
+.angon-card-title {
+  font-family: var(--font-bangla), Georgia, serif;
+  font-size: var(--text-h3);
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: -0.02em;
+}
+
+.angon-card-copy {
+  margin-top: 0.9rem;
+  font-size: var(--text-body);
+  line-height: 1.8;
+  color: var(--ink-faded);
+  max-width: 46ch;
+}
+
+/* Link affordance: an underline that draws in */
+.angon-link {
+  position: relative;
+  display: inline-block;
+  color: var(--earth);
+  font-size: var(--text-small);
+  padding-bottom: 2px;
+}
+
+.angon-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0;
+  height: 1px;
+  background: currentColor;
+  transition: width var(--dur) var(--ease);
+}
+
+.angon-link:hover::after,
+.angon-link:focus-visible::after,
+.group:hover .angon-link::after {
+  width: 100%;
+}
+
+/* --- Breadcrumb --- */
+
+.angon-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-typewriter), monospace;
+  font-size: var(--text-label);
+  letter-spacing: 0.1em;
+  color: var(--ink-muted);
+}
+
+.angon-breadcrumb a {
+  transition: color var(--dur) var(--ease);
+}
+
+.angon-breadcrumb a:hover {
+  color: var(--earth);
+}
+
+.angon-breadcrumb-current {
+  color: var(--ink-soft);
+}
+
+/* --- Index rows --- */
+
+.angon-index {
+  border-top: 1px solid var(--line);
+}
+
+.angon-index-row {
+  display: grid;
+  grid-template-columns: 3rem 1fr auto;
+  align-items: baseline;
+  gap: 1rem;
+  padding-block: 1.35rem;
+  border-bottom: 1px solid var(--line);
+  transition: background-color var(--dur) var(--ease);
+}
+
+.angon-index-row:hover {
+  background: rgba(143, 58, 42, 0.04);
+}
+
+.angon-index-number {
+  font-family: var(--font-typewriter), monospace;
+  font-size: var(--text-label);
+  color: var(--ink-muted);
+}
+
+.angon-index-title {
+  font-family: var(--font-bangla), Georgia, serif;
+  font-size: 1.15rem;
+  line-height: 1.5;
+}
+
+.angon-index-meta {
+  font-family: var(--font-typewriter), monospace;
+  font-size: var(--text-label);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+/* --- Category chips --- */
+
+.angon-category-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 2rem;
+}
+
+.angon-category {
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--line);
+  font-size: var(--text-small);
+  color: var(--ink-soft);
+  transition:
+    border-color var(--dur) var(--ease),
+    color var(--dur) var(--ease);
+}
+
+.angon-category:hover {
+  border-color: var(--earth);
+  color: var(--earth);
+}
+
+/* --- Inverted panel --- */
+
+.angon-paper-earth {
+  background: var(--earth-dark);
+  color: var(--paper-light);
+}
+
+.angon-paper-earth .angon-archive-label {
+  color: var(--dust);
+}
+
+.angon-paper-earth .angon-rule {
+  background: rgba(247, 240, 227, 0.22);
+}
+
+
+/* ------------------------------------------------------------
+   7. EDITORIAL CONTENT
+   ------------------------------------------------------------ */
+
+.angon-section-intro {
+  display: grid;
+  gap: 1.5rem 3.5rem;
+  align-items: start;
+}
+
+@media (min-width: 900px) {
+  .angon-section-intro {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  }
+}
+
+.angon-section-intro-title {
+  margin-top: 1rem;
+  font-family: var(--font-bangla), Georgia, serif;
+  font-size: var(--text-h2);
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: -0.03em;
+  max-width: 20ch;
+}
+
+.angon-section-intro-copy {
+  font-size: var(--text-body-lg);
+  line-height: 1.9;
+  color: var(--ink-faded);
+  max-width: 60ch;
+}
+
+.angon-editorial-number {
+  font-family: var(--font-typewriter), monospace;
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  line-height: 1;
+  color: var(--line-strong);
+}
+
+.angon-pullquote {
+  margin: 0;
+  padding-block: var(--section-y);
+  border-block: 1px solid var(--line);
+  background: var(--paper-light);
+}
+
+.angon-pullquote-text {
+  width: min(var(--container), calc(100% - (var(--gutter) * 2)));
+  margin-inline: auto;
+  font-family: var(--font-serif), Georgia, serif;
+  font-size: clamp(1.6rem, 3.6vw, 2.9rem);
+  line-height: 1.4;
+  color: var(--earth-dark);
+  max-width: 24ch;
+  text-wrap: balance;
+}
+
+/* Long-form reading */
+.angon-prose {
+  max-width: 68ch;
+  font-size: var(--text-body-lg);
+  line-height: 1.95;
+  color: var(--ink-soft);
+}
+
+.angon-prose > p + p {
+  margin-top: 1.6em;
+}
+
+.angon-prose h2 {
+  margin-top: 2.5em;
+  margin-bottom: 0.7em;
+  font-size: var(--text-h3);
+}
+
+.angon-prose blockquote {
+  margin: 2.5em 0;
+  padding-left: 1.5rem;
+  border-left: 2px solid var(--earth);
+  font-family: var(--font-serif), Georgia, serif;
+  font-size: 1.3rem;
+  line-height: 1.6;
+  color: var(--earth-dark);
+}
+
+
+/* ------------------------------------------------------------
+   8. MOTION
+   ------------------------------------------------------------ */
+
+@keyframes angon-rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes angon-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.angon-rise {
+  animation: angon-rise var(--dur-slow) var(--ease) both;
+}
+
+.angon-fade {
+  animation: angon-fade var(--dur-slow) var(--ease) both;
+}
+
+/* Scroll reveal — driven by <Reveal>. The hidden state only applies once
+   the observer has mounted, so content stays visible without JS. */
+.angon-reveal[data-revealed="false"] {
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+.angon-reveal[data-revealed="true"] {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity var(--dur-slow) var(--ease),
+    transform var(--dur-slow) var(--ease);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+/* Overlays (mobile menu, search) */
+.angon-overlay {
+  position: fixed;
+  inset: 0;
+  background: var(--paper);
+  transition:
+    opacity var(--dur) var(--ease),
+    visibility var(--dur) var(--ease);
+}
+
+.angon-overlay[data-open="false"] {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.angon-overlay[data-open="true"] {
+  opacity: 1;
+  visibility: visible;
+}
+
+.angon-overlay[data-open="true"] .angon-stagger > * {
+  animation: angon-rise 460ms var(--ease) both;
+  animation-delay: calc(var(--i, 0) * 45ms);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .angon-reveal[data-revealed="false"] {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+
+/* ------------------------------------------------------------
+   9. RESPONSIVE SCALE
+   ------------------------------------------------------------ */
+
+@media (max-width: 1024px) {
+  :root {
+    --gutter: 2rem;
+  }
+
+  .angon-grid-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 860px) {
+  :root {
+    --gutter: 1.5rem;
+  }
+
+  .angon-grid-2,
+  .angon-grid-3 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  :root {
+    --gutter: 1.25rem;
+    --header-h: 60px;
+  }
+
+  body {
+    line-height: 1.75;
+  }
+
+  .angon-grid-4 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .angon-index-row {
+    grid-template-columns: 2.25rem 1fr;
+    row-gap: 0.35rem;
+  }
+
+  .angon-index-meta {
+    grid-column: 2;
+  }
+
+  .angon-actions-stack .angon-button,
+  .angon-actions-stack .angon-button-outline {
+    width: 100%;
+  }
+}
